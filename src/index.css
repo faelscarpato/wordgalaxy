@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Baloo+2:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-rounded: "Fredoka", "Baloo 2", cursive;
+  
+  --color-app-bg: #2E0B83;
+  --color-surface-primary: #5C2FD4;
+  --color-cta-primary: #FFC928;
+  --color-cta-stroke: #D88900;
+  --color-magic-glow: #40D5FF;
+  --color-success-action: #2ED67B;
+}
+
+@layer base {
+  body {
+    @apply bg-app-bg text-white font-rounded overflow-hidden select-none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(64, 213, 255, 0.3);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(64, 213, 255, 0.5);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 5px #40D5FF); }
+  50% { filter: drop-shadow(0 0 20px #40D5FF); }
+}
+
+.magic-glow {
+  animation: glow-pulse 1.6s infinite ease-in-out;
+}
+
+.inflatable-shadow {
+  box-shadow: 0 8px 0 #D88900;
+}
+
+.inflatable-shadow-pressed {
+  box-shadow: 0 2px 0 #D88900;
+  transform: translateY(6px);
+}
+
